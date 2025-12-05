@@ -1,6 +1,8 @@
+const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
+
 const express = require('express');
 const cors = require('cors');
-const stripe = require('stripe')('sk_test_51QRINRLwnSvfXNcbYatW3y68UrJLSvSSAiZrXuhiu71RqEFLovg1iJXiy3EtREiEYu0rkIzlEKPQcRo5p0gKbjzc00HjE4wFS1')
+const stripe = require('stripe')('sk_test_51MIEqFI3oqg7LxN01OkJUOOu3dkgCDPmbwiYl6Y46k7xkoLst3novVUj2so1mOl5LbjqM8xslQ1ZpGYLY7vWSawA00IHT9vvom'); // You stripe secret key
 const app = express();
 const port = 4000;
 
@@ -11,7 +13,6 @@ app.use(express.json());
 
 const priceMapping = {
     'prod_RJwMQ5nKmvp7nt': 'price_1QRITJLwnSvfXNcbtLj94fVz', 
-    
 }; 
 
 app.post("/checkout", async (req, res) => {
@@ -22,34 +23,10 @@ app.post("/checkout", async (req, res) => {
         console.log(products);
         const lineItems = [];
 
-        // const lineItems = products.map((product) => {
-        //     const priceId = priceMapping[product.id];
-
-        //     if (!priceId) {
-        //         throw new Error(`No price ID found for product: ${product.id}`)
-        //     }
-
-        //     return {
-        //         price: 'price_1QRITJLwnSvfXNcbtLj94fVz',
-        //         quantity: product.quantity
-        //     }
-        // })
-
         products.forEach((product) => {
             if (!product.id || !product.quantity) {
                 return res.status(400).send({error: 'Product is missing price or quantity'})
             } 
-
-            // lineItems.push({
-            //     price_data: {
-            //         currency: "usd",
-            //         product_data: {
-            //             name: product.title,
-            //         },
-            //         unit_amount: Math.round(product.price * 100)
-            //     },
-            //     quantity: product.quantity,
-            // });
 
             lineItems.push({
                 price: 'price_1QRITJLwnSvfXNcbtLj94fVz',

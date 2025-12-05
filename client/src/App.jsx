@@ -54,21 +54,6 @@ const router = createBrowserRouter([
 ])
 
 
-// const router = createBrowserRouter([
-//     {
-//         path:"/",
-//         element:<Home />
-//     },
-//     {
-//         path:"/products/:id",
-//         element:<Products />
-//     },
-//     {
-//         path:"/product/:id",
-//         element:<Product />
-//     }
-// ])
-
 const App = () => {
   return (
     <div>
